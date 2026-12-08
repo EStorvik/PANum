@@ -1,12 +1,6 @@
-# Fix MPI/OFI finalization errors on macOS
-import os
+import numpy as np
 
-os.environ["FI_PROVIDER"] = "tcp"
-os.environ["MPICH_OFI_STARTUP_CONNECT"] = "0"
-
-
-from panum import DoubleWellPolynomial  # noqa: E402
-import numpy as np  # noqa: E402
+from panum import DoubleWellPolynomial
 
 
 def test_eyre_split() -> None:
