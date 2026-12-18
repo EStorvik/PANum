@@ -1,0 +1,41 @@
+# Conda environment for PANum.
+#
+# Create:  conda env create -f environment.yml
+# Update:  conda env update -f environment.yml --prune
+# Use:     conda activate panum-env
+name: panum-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+
+  # FEniCSx stack (PANum requires DOLFINx 0.10.x)
+  - fenics-dolfinx=0.10
+  - mpich
+  - petsc4py
+  - numpy
+
+  # Visualization (optional extra: panum.PyvistaVizualization)
+  - pyvista
+  - pyvistaqt
+  - pyqt
+
+  # Development tools
+  - pytest
+  - black
+  - flake8
+  - mypy
+
+  # PANum itself, editable install from this repository
+  - pip:
+      - -e .
+
+# Work around MPI/OFI finalization errors with MPICH on macOS. These are set
+# whenever the environment is activated, before Python starts.
+# Note: conda cannot set variables per platform, so they also apply on Linux.
+# That is harmless on a single machine, but do not use this environment on an
+# HPC cluster with a fast interconnect (TCP would slow MPI down).
+variables:
+  FI_PROVIDER: tcp
+  MPICH_OFI_STARTUP_CONNECT: "0"

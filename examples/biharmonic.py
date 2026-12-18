@@ -1,14 +1,8 @@
-# Fix MPI/OFI finalization errors on macOS
-import os
+from dolfinx import mesh
+from dolfinx.mesh import Mesh
 
-os.environ["FI_PROVIDER"] = "tcp"
-os.environ["MPICH_OFI_STARTUP_CONNECT"] = "0"
-
-from dolfinx import mesh  # noqa: E402
-from dolfinx.mesh import Mesh  # noqa: E402
-
-from mpi4py import MPI  # noqa: E402
-import panum as pn  # noqa: E402
+from mpi4py import MPI
+import panum as pn
 
 parameters = pn.ParametersBiharmonic(T=2e-4, num_time_steps=20)
 
